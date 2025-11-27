@@ -1,12 +1,13 @@
 ①課題名
 がんばり記録アプリ（自己肯定感アップ育成アプリ）
+<img width="770" height="774" alt="画面" src="https://github.com/user-attachments/assets/246023ca-bafc-49da-9784-fe6b2c0eb45c" />
 
 ②課題内容（どんな作品か）
 その日に「できたこと」を記録して、自己肯定感を育てるアプリ
 登録ごとに“がんばり度（★1〜5）”をつけられ、キャラの経験値として反映
 
 ③アプリのデプロイURL
-
+https://nanaemon.github.io/memo_app/
 
 ④アプリのログイン用IDまたはPassword（ある場合）
 ログイン機能なし（不要）
