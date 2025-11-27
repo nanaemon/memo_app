@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>がんばりの記録</title>
+  <!-- ?v2 強制的にキャッシュのリフレッシュ -->
+  <link rel="icon" type="image/svg+xml" href="./img/favicon.svg?v=2">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ヘッダー -->
+    <header class="app-header">
+      <div class="app-header-inner">
+        <h1 class="app-title">がんばった記録</h1>
+        <p class="app-subtitle">
+          今日の「がんばった」を 経験値に変えていこう。<br>
+          きみは どこにでも行ける。
+        </p>
+      </div>
+    </header>
+
+    <!-- タブナビゲーション -->
+    <nav class="tab-nav" aria-label="画面切り替え">
+      <button class="tab-nav-item is-active" type="button" data-tab-target="tab-today">
+        今日の記録
+      </button>
+      <button class="tab-nav-item" type="button" data-tab-target="tab-history">
+        過去のがんばり
+      </button>
+    </nav>
+
+    <main class="app-main">
+      <!-- ーーーーーーーーーーーーーーー -->
+      <!-- タブ１：今日の記録 -->
+      <!-- ーーーーーーーーーーーーーーー -->
+      <section id="tab-today" class="tab-panel is-active" aria-label="今日の記録">
+        
+        <!-- ステータスカード -->
+        <section class="card status-card">
+          <div class="status-main">
+            <div class="status-avatar">
+              <div class="status-avatar-placeholder">
+                <img src="./img/cat.png" alt="冒険者キャラクター" class="status-avatar-image">
+              </div>
+            </div>
+            <div class="status-info">
+              <div class="status-row">
+                <span class="status-label">がんばりランク</span>
+                <span class="status-value">Lv. 1</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">経験値</span>
+                <span class="status-value">0 / 30</span>
+              </div>
+              <div class="xp-bar">
+                <div class="xp-bar-inner" style="width: 0%;"></div>
+              </div>
+              <p class="status-message">
+                状態：なかなかにがんばっている様子
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 今日のがんばり入力 -->
+        <section class="card section">
+          <h2 class="section-title">がんばりを記録する</h2>
+
+          <div class="field">
+            <label for="questText" class="field-label">
+              がんばったこと <span class="badge-required">必須</span>
+            </label>
+            <input
+              id="questText"
+              type="text"
+              class="field-input"
+              placeholder="例：会議で自分の意見を伝えられた"
+            >
+          </div>
+
+          <div class="field field-inline">
+            <div class="field-inline-item">
+              <label for="questText" class="field-label">
+                がんばり度（★）<span class="badge-required">必須</span>
+              </label>
+              <div class="star-picker" aria-label="がんばり度を選択">
+                <!-- JSで選択状態を切り替える -->
+                <button type="button" class="star-btn" data-star="1">★</button>
+                <button type="button" class="star-btn" data-star="2">★</button>
+                <button type="button" class="star-btn" data-star="3">★</button>
+                <button type="button" class="star-btn" data-star="4">★</button>
+                <button type="button" class="star-btn" data-star="5">★</button>
+                <span class="star-caption">過大評価ばんざい！</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="questMemo" class="field-label">
+              メモ
+            </label>
+            <textarea
+              id="questMemo"
+              class="field-textarea"
+              rows="3"
+              placeholder="例：手が震えたけど、最後まで話せたのが嬉しかった"
+            ></textarea>
+          </div>
+
+          <div class="actions-row">
+            <!-- JSでクリック時にがんばりを追加／XP再計算 -->
+            <button id="addQuestBtn" class="btn btn-primary" type="button">
+              今日のがんばりに追加する
+            </button>
+          </div>
+        </section>
+
+        <!-- 今日のがんばり一覧 -->
+        <section class="card section">
+          <div class="section-header">
+            <h2 class="section-title">今日のがんばったこと</h2>
+            <p class="section-meta">
+              日付：<span id="todayDateLabel" class="pill pill-date">YYYY-MM-DD</span>
+            </p>
+          </div>
+
+          <div id="todayQuestList" class="entry-list">
+            <!-- JSで今日のがんばりをここに追加 -->
+            <p class="placeholder-text">
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ーーーーーーーーーーーーーーー -->
+      <!-- タブ２：過去の記録 -->
+      <!-- ーーーーーーーーーーーーーーー -->
+      <section id="tab-history" class="tab-panel" aria-label="過去のがんばります">
+        <section class="card section">
+          <h2 class="section-title">がんばりを振り返る</h2>
+          <p class="section-summary">
+            日付を選択して表示ボタンを押してね<br>
+          </p>
+
+          <div class="field field-inline">
+            <div class="field-inline-item">
+              <label for="historyDate" class="field-label">日付を選ぶ</label>
+              <input id="historyDate" type="date" class="field-input">
+            </div>
+            <div class="field-inline-item field-inline-item--button">
+              <!-- JSで選択した日付のがんばりを表示 -->
+              <button id="showHistoryBtn" class="btn btn-secondary" type="button">
+                表示する
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card section">
+          <h3 class="section-title section-title--small">選択した日のがんばり</h3>
+          <div id="historyQuestList" class="entry-list">
+            <!-- JSで過去のがんばりをここに表示 -->
+            <p class="placeholder-text">
+              日付を選ぶと、その日のがんばったことがここに表示されるよ
+            </p>
+          </div>
+        </section>
+
+        <section class="card section section--danger">
+          <h3 class="section-title section-title--small">データのリセット</h3>
+          <p class="section-summary">
+            これまでに記録したすべて記録をリセットしちゃうよ<br>
+          </p>
+          <div class="actions-row">
+            <!-- JSで確認ダイアログを出してリセット処理 -->
+            <button id="resetAllBtn" class="btn btn-danger" type="button">
+              すべての記録をリセットする
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p class="footer-text">
+        前を向こうとするあなたは、じゅうぶんえらい。
+      </p>
+    </footer>
+  </div>
+</body>
+<script src="js/main.js"></script>
+</html>

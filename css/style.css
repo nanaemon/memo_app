@@ -1,0 +1,574 @@
+/* ------------- */
+/* ベース設定    */
+/* ------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: 'MyFont';
+  src: url('../font/uzura.ttf') format('opentype');
+}
+
+:root {
+  /* カラーパレット：明るい朝っぽい元気カラー */
+  --bg: #FFF8ED;          /* 背景ベース（淡いベージュ） */
+  --bg-soft: #FFFDF8;     /* 入力欄などの薄背景 */
+
+  --card-bg: #FFFFFF;
+  --primary: #FF8A3D;     /* メイン：元気なオレンジ */
+  --primary-dark: #E97630;
+  --accent: #FFD362;      /* 経験値バーなど：陽だまりイエロー */
+  --danger: #FF6B6B;      /* リセット系 */
+
+  --border-soft: #F0E4D2;
+  --text-main: #2A2A2A;
+  --text-sub: #6B6B6B;
+  --text-mihon: #beb9b9;
+
+  --radius: 10px;         /* 角丸を統一 */
+
+  --font-jp: "MyFont",system-ui, -apple-system, BlinkMacSystemFont,
+    "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-jp);
+  background: var(--bg);
+  color: var(--text-main);
+}
+
+button{
+  font-family: var(--font-jp);
+}
+
+/* ------------- */
+/* アプリ全体    */
+/* ------------- */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: 20px 16px 8px;
+}
+
+.app-header-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.app-title {
+  margin: 0 0 6px;
+  font-size: 24px;
+  letter-spacing: 0.03em;
+}
+
+.app-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.app-main {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+}
+
+.app-footer {
+  margin-top: auto;
+  padding: 12px 16px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.footer-text {
+  margin: 0;
+}
+
+/* ------------- */
+/* タブナビ      */
+/* ------------- */
+
+.tab-nav {
+  max-width: 720px;
+  margin: 4px auto 12px;
+  padding: 0 16px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end; /* 右寄せ */
+}
+
+.tab-nav-item {
+  flex: 0 0 auto;
+  width: 150px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  background: #FFFFFF;
+  border-color: var(--border-soft);
+}
+
+.tab-nav-item:hover {
+  background: #edcdb4;
+}
+
+.tab-nav-item.is-active {
+  background: #FFFFFF;
+  border-color: var(--border-soft);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  color: var(--primary-dark);
+}
+
+/* ------------- */
+/* タブパネル    */
+/* ------------- */
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.is-active {
+  display: block;
+}
+
+/* ------------- */
+/* カード        */
+/* ------------- */
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+  padding: 16px 18px 18px;
+  margin-top: 14px;
+}
+
+/* セクション */
+
+.section-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.section-title--small {
+  font-size: 15px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.section-meta {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.section-summary {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  color: var(--text-sub);
+}
+
+.section--danger {
+  border-color: rgba(255, 107, 107, 0.4);
+  background: #FFF3F3;
+}
+
+/* ------------- */
+/* ステータスカード */
+/* ------------- */
+
+.status-card {
+  background: #FFF4E3;
+  border-radius: var(--radius);
+  border-color: #F3D7B5;
+}
+
+.status-main {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.status-avatar {
+  flex: 0 0 96px;
+}
+
+.status-avatar-placeholder {
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius);
+  background: #FFE5CC;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text-sub);
+  border: 2px dashed #FFBE91;
+}
+
+/* キャラアイコン */
+.status-avatar-image {
+  width: 96px;
+  height: 96px;
+}
+
+.status-info {
+  flex: 1 1 auto;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+
+.status-label {
+  color: var(--text-sub);
+}
+
+.status-value {
+  font-weight: 600;
+  color: var(--primary-dark);
+}
+
+.xp-bar {
+  margin: 6px 0 4px;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+  border: 1px solid rgba(240, 228, 199, 0.9);
+}
+
+.xp-bar-inner {
+  height: 100%;
+  width: 40%; /* JSで変える予定 */
+  border-radius: var(--radius);
+  background: var(--accent);
+  transition: width 0.25s ease-out;
+}
+
+.status-message {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+/* ------------- */
+/* フィールド    */
+/* ------------- */
+
+.field {
+  margin-bottom: 10px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  font-size: 13px;
+  font-family: inherit;
+  background: var(--bg-soft);
+  outline: none;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.15s ease;
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(255, 138, 61, 0.25);
+  background: #FFFFFF;
+}
+
+.field-textarea {
+  resize: vertical;
+}
+
+/* 横並びフィールド */
+
+.field-inline {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.field-inline-item {
+  flex: 1 1 auto;
+}
+
+.field-inline-item--button {
+  flex: 0 0 auto;
+}
+
+.badge-required {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: #FFE4E4;
+  color: #B43838;
+  font-size: 10px;
+}
+
+/* ------------- */
+/* 星ピッカー    */
+/* ------------- */
+
+.star-picker {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border-soft);
+}
+
+.star-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 3px;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  color: #E0D0C1;
+  transition:
+    transform 0.08s ease,
+    color 0.12s ease;
+}
+
+.star-btn.is-selected,
+.star-btn:hover {
+  color: #FFB341;
+  transform: translateY(-1px);
+}
+
+.star-caption {
+  margin-left: 10px;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-mihon); 
+  opacity: 1; 
+}
+
+/* ------------- */
+/* ボタン        */
+/* ------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #F3EEE6;
+  color: var(--text-main);
+  transition:
+    background 0.12s ease,
+    box-shadow 0.12s ease,
+    transform 0.08s ease,
+    border-color 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 4px 10px rgba(255, 138, 61, 0.45);
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: var(--primary-dark);
+  border-color: rgba(255, 138, 61, 0.5);
+}
+
+.btn-secondary:hover {
+  background: #FFEDE0;
+}
+
+.btn-danger {
+  background: #FFFFFF;
+  color: var(--danger);
+  border-color: rgba(255, 107, 107, 0.7);
+}
+
+.btn-danger:hover {
+  background: #FFE8E8;
+}
+
+/* アクション行 */
+.actions-row {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ------------- */
+/* エントリー一覧 */
+/* ------------- */
+
+.entry-list {
+  margin-top: 8px;
+}
+
+.placeholder-text {
+  margin: 4px 0;
+  font-size: 12px;
+  color: #999999;
+  line-height: 1.7;
+}
+
+/* これからJSで使うクエストカード用のスタイル */
+
+.entry-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border-soft);
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  background: var(--bg-soft);
+  font-size: 13px;
+}
+
+.entry-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.entry-card-title {
+  font-weight: 600;
+}
+
+.entry-card-stars {
+  white-space: nowrap;
+  color: #FFB341;
+  font-size: 14px;
+}
+
+.entry-card-memo {
+  margin: 2px 0 6px;
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.entry-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.entry-card-actions .btn {
+  font-size: 11px;
+  padding: 4px 8px;
+}
+
+/* ピル */
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #FFEBD3;
+  font-size: 11px;
+}
+
+.pill-date {
+  color: var(--primary-dark);
+}
+
+/* ------------- */
+/* レスポンシブ   */
+/* ------------- */
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: 16px 12px 4px;
+  }
+
+  .app-main {
+    padding: 0 12px 24px;
+  }
+
+  .card {
+    padding: 14px 14px 14px;
+    border-radius: var(--radius);
+  }
+
+  .status-main {
+    flex-direction: row;
+  }
+
+  .status-avatar {
+    flex: 0 0 80px;
+  }
+
+  .status-avatar-placeholder {
+    width: 80px;
+    height: 80px;
+  }
+
+  .app-title {
+    font-size: 20px;
+  }
+}
